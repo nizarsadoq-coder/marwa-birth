@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Marwa 🤍</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;background:#fafafa;color:#303030;overflow:hidden}
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:20px}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#fff 0 18%,transparent 40%),radial-gradient(circle at 80% 80%,#f1f1f1,transparent 45%),#f9f9f9;z-index:-2}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#ddd 1px,transparent 1px);background-size:28px 28px;opacity:.35}
+.card{width:min(430px,94vw);min-height:560px;background:rgba(255,255,255,.9);border:1px solid #eee;border-radius:28px;box-shadow:0 18px 60px #0001;padding:30px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hidden{display:none!important}
+h1{font-size:34px;margin:8px 0 12px}.sub{color:#777;font-size:15px;line-height:1.6}
+.btn{border:0;border-radius:999px;padding:13px 24px;background:#222;color:white;font-size:15px;cursor:pointer;margin-top:22px;box-shadow:0 8px 20px #0002}
+.btn.alt{background:white;color:#222;border:1px solid #ddd}
+.envelope{width:230px;height:150px;background:#fff;border:1px solid #ddd;border-radius:12px;position:relative;margin:15px auto 22px;box-shadow:0 12px 30px #0001;cursor:pointer}
+.envelope:before{content:"";position:absolute;left:0;top:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:82px solid #eee;transform-origin:top;transition:.8s}
+.envelope:after{content:"♡";position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:44px;color:#555}
+.envelope.open:before{transform:rotateX(180deg)}
+.letter{background:#fffdf8;border:1px solid #eee;border-radius:18px;padding:24px;text-align:left;line-height:1.8;box-shadow:0 8px 25px #0001;max-height:310px;overflow:auto}
+.letter h2{text-align:center;margin-top:0}.penguin{font-size:60px;margin:5px}.photos{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px}.photo{width:105px;height:125px;border-radius:16px;border:2px dashed #ccc;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;padding:8px}.tiny{font-size:12px;color:#999;margin-top:15px}
+.heart{position:fixed;bottom:-30px;font-size:22px;animation:float 5s linear forwards;pointer-events:none}@keyframes float{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+.fade{animation:fade .7s ease}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="snow"></div>
+<div id="app">
+<section class="card fade" id="home">
+  <div class="penguin">🐧</div>
+  <h1>For Marwa 🤍</h1>
+  <p class="sub">I made you a little something.<br>Nothing complicated. Just something from me to you.</p>
+  <div class="envelope" id="env" onclick="openLetter()"></div>
+  <p class="tiny">tap the envelope</p>
+</section>
+
+<section class="card hidden fade" id="letter">
+  <h1>🤍</h1>
+  <div class="letter">
+    <h2>Happy Birthday, Marwa</h2>
+    <p>Hey Marwa,</p>
+    <p>I didn't want your birthday to pass without giving you something that actually came from me.</p>
+    <p>You've become someone really special to me. I don't always know how to put what I feel into words, and I don't want to make things weird, but I wanted you to know that I genuinely appreciate you.</p>
+    <p>You're pretty, you're fun to be around, and somehow even playing hockey with you makes ordinary days feel a little better.</p>
+    <p>So yeah... this is just a small reminder that I hope you have an amazing birthday and that you get all the happiness you deserve.</p>
+    <p>Happy birthday 🤍🐧🏒</p>
+    <p style="text-align:right">— Nizar</p>
+  </div>
+  <button class="btn" onclick="show('surprise')">one more thing →</button>
+</section>
+
+<section class="card hidden fade" id="surprise">
+  <div class="penguin">🐧🤍🏒</div>
+  <h1>One more thing...</h1>
+  <p class="sub">I couldn't put photos here yet, so this part is yours to customize.</p>
+  <div class="photos"><div class="photo">YOUR PHOTO<br>replace me</div><div class="photo">HER PHOTO<br>replace me</div><div class="photo">A MEMORY<br>replace me</div></div>
+  <button class="btn" onclick="show('final')">open the last page ♡</button>
+</section>
+
+<section class="card hidden fade" id="final">
+  <div class="penguin">🐧</div>
+  <h1>That's it 🤍</h1>
+  <p class="sub">I hope this made you smile, even a little.</p>
+  <p style="font-size:28px">Happy Birthday, Marwa.</p>
+  <p>🤍 🐧 🏒</p>
+  <button class="btn alt" onclick="location.reload()">read it again</button>
+</section>
+</div>
+<script>
+function show(id){
+ document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+ const el=document.getElementById(id); el.classList.remove('hidden'); el.classList.add('fade');
+ hearts();
+}
+function openLetter(){
+ document.getElementById('env').classList.add('open');
+ setTimeout(()=>show('letter'),700);
+}
+function hearts(){
+ for(let i=0;i<10;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','🤍','♥'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}
+}
+</script>
+</body>
+</html>
